@@ -5,7 +5,7 @@ version: 2026-08-11
 
 # Character
 
-Characters are the core of Warudo. Warudo supports the standard [VRM](https://vrm.dev/en/univrm/) model format. If your model format is not VRM (for example, it is a MMD or a VRChat model), you can use the [Mod SDK](../modding/mod-sdk.md) to export it to `.warudo` format and load it into Warudo.
+Characters are the core of Warudo. Warudo supports the standard [VRM](https://vrm.dev/en/univrm/) model format. If your model format is not VRM (for example, it is a MMD or a VRChat model), you can use the [Mod SDK](../modding/mod-sdk.md) to export it to `.warudo` format and load it into Warudo. If your model is an FBX, GLB or MMD (PMX) model with a humanoid rig, you can also convert it to VRM first with a browser converter such as [Shapeweld FBX to VRM](https://shapeweld.com/tools/fbx-to-vrm) (free, no Unity), then load the VRM as usual.
 
 Character files should be placed in the `Characters` subfolder of Warudo's data folder.
 
