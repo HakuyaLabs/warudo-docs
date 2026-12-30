@@ -1,6 +1,6 @@
 ---
 sidebar_position: 60
-translate_from_version: 2024-08-02
+translate_from_version: 2025-10-30
 ---
 
 # iFacialMocap/FaceMotion3D
@@ -55,11 +55,36 @@ iFacialMocap의 추적을 보정하려면:
 
 일반적인 질문은 [개요](overview#FAQ)와 [얼굴 추적 커스터마이징](face-tracking#FAQ)을 참조해 주세요.
 
+다음과 같은 문제가 발생한다면:
+
+- PC에 연결할 수 없는 경우
+- iFacialMocap에서 Warudo로 데이터를 보내지 못하는 경우
+- 온보딩 어시스턴트로 설정을 마쳤는데도 페이셜 캡처로 모델이 움직이지 않는 경우
+- 페이셜 캡처가 갑자기 끊기는 경우
+- 아이폰과 PC의 연결이 갑자기 끊어지는 경우
+
+아래 항목을 순서대로 확인해 주세요:
+
+1. **관리자 권한**: Warudo를 관리자 권한으로 실행하세요.
+2. **포트**: 입력한 포트가 올바른지 확인하세요.
+3. **IP**: 입력한 IP가 컴퓨터의 IP와 일치하는지 확인하세요.
+4. **블렌드쉐이프 이름**: 모델의 블렌드쉐이프 이름과 대소문자가 올바른지 확인하세요. (모델에 ARKit 표준 블렌드쉐이프가 있어야 해요. [3D VTubing 기초](../tutorials/3d-primer)를 참조해 주세요.)
+5. **동일한 Wi-Fi**: 모바일 기기와 PC가 같은 Wi-Fi에 연결되어 있는지 확인하세요.
+6. **개인 네트워크**: 네트워크가 개인 네트워크(Private Network)로 설정되어 있는지 확인하세요.
+7. **방화벽**: 컴퓨터 방화벽의 허용 목록에 Warudo를 추가하세요. 그래도 안 된다면 방화벽을 끄고 앱을 재시작한 뒤 정상적으로 연결되는지 확인해 보세요. (연결에 성공했다면 방화벽을 꼭 다시 켜 주세요.)
+8. **앱 설정**: 아이폰의 설정 > iFacialMocap에서 "iFacialMocap의 접근 허용(Allow iFacialMocap To Access)" 아래의 모든 항목이 켜져 있는지 확인하고, 각 항목을 수동으로 껐다가 다시 켜 보세요.
+9. **카메라 점유**: VTube Studio처럼 휴대폰 카메라를 사용 중인 다른 앱이 있는지 확인하세요.
+10. **Apple 보안 설정**: 휴대폰 설정에서 iFacialMocap/RhyLive 앱에 연결에 필요한 모든 접근 권한이 있는지 확인하세요.
+11. **재시작**: iFacialMocap 앱을 여러 번 다시 실행해 보세요.
+12. **iTunes**: 컴퓨터에 iTunes를 설치한 뒤 앱과 Warudo를 재시작하세요.
+13. **오래된 기기**: iPhone X와 같은 일부 구형 기기에서는 iFacialMocap이 제대로 작동하지 않을 수 있어요. 휴대폰의 시스템이 너무 오래되었거나, 앱이 해당 기기를 더 이상 지원하지 않기 때문일 수 있어요.
+
 <AuthorBar authors={{
   creators: [
     {name: 'HakuyaTira', github: 'TigerHix'},
   ],
   translators: [
     {name: 'Willycho', github: 'Willycho'},
+    {name: 'Onev', github: 'OneVth'},
   ],
 }} />
