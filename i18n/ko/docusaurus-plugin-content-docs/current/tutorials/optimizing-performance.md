@@ -21,7 +21,7 @@ Warudo의 [환경](../assets/environment), 즉 3D 배경도 성능에 큰 영향
 
 캐릭터에 너무 많은 메쉬 렌더러가 있나요? [VRoid Studio](https://vroid.com/en/studio)에서 내보낸 모델은 메쉬 수를 줄이기 위한 최적화 설정을 잊어버리면 종종 이런 문제가 발생해요. (머리카락만 100개 이상의 메쉬를 가진 모델도 봤어요!) 모델을 다시 내보내거나 Blender에서 메쉬를 결합할 수 있어요.
 
-마찬가지로, 캐릭터에도 너무 많이 없는지 확인하세요.
+마찬가지로, 캐릭터에 재질이 너무 많지 않은지도 확인하세요.
 
 ## FPS 제한
 
@@ -32,6 +32,8 @@ Warudo의 [환경](../assets/environment), 즉 3D 배경도 성능에 큰 영향
 [MediaPipe](../mocap/mediapipe) 손 추적은 **MediaPipe Tracker → GPU Acceleration**을 활성화했는지 여부에 따라 CPU나 GPU에 큰 부담이 될 수 있어요. 만약 성능 문제가 발생하면 MediaPipe 손 추적을 끄거나 GPU 가속을 비활성화하여 CPU 추적을 사용하는 것을 시도해보세요.
 
 ## 다른 애플리케이션과 GPU 리소스 경쟁
+
+Apex Legends처럼 GPU를 많이 사용하는 게임이나 애플리케이션을 Warudo와 함께 실행하면 Warudo의 프레임 속도가 크게 떨어질 수 있어요. 해당 게임이나 애플리케이션이 더 높은 GPU 우선순위를 요청해서 Warudo가 원활하게 렌더링되지 못하기 때문이에요.
 
 Warudo가 더 높은 GPU 우선순위를 갖도록 하려면, 먼저 Warudo를 관리자 권한으로 실행해야 해요. Steam 라이브러리로 가서 Warudo를 오른쪽 클릭하고 **Manage → Browse local files**를 선택하세요:
 
@@ -61,5 +63,6 @@ Warudo의 GPU 우선순위를 높이면 동시에 실행되는 다른 3D 애플�
   ],
   translators: [
     {name: 'Willycho', github: 'Willycho'},
+    {name: 'Onev', github: 'OneVth'},
   ],
 }} />

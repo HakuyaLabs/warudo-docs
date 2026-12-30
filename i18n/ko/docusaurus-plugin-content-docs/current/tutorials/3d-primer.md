@@ -1,6 +1,6 @@
 ---
 sidebar_position: 30
-translate_from_version: 2024-12-11
+translate_from_version: 2025-09-29
 ---
 
 # 3D VTubing 기초
@@ -19,7 +19,96 @@ translate_from_version: 2024-12-11
 ![](/doc-img/zh-tutorials-19.gif)
 <p class="img-desc">Unity에서 블렌드쉐이프는 0에서 100 사이의 값을 가지지만, Warudo(그리고 대부분의 3D 도구)에서는 블렌드쉐이프가 0에서 1 사이의 값을 가져요. 참고: DevelopPaper</p>
 
+:::warning[페이셜 캡처용 블렌드쉐이프에 대하여]
+
+페이셜 캡처를 사용할 때, Warudo는 공식 명명 규칙에 따라 캐릭터 모델의 블렌드쉐이프를 인식해요.
+
+모델에서 *페이셜 캡처가 작동하지 않는다면*, 블렌드쉐이프 이름이 올바르지 않기 때문일 수 있어요.  
+아래 목록 중 모델에 맞는 것을 참고하여 블렌드쉐이프 이름을 수정해 주세요.  
+**대소문자까지 규칙과 정확히 일치해야 한다**는 점에 유의하세요.
+
+- **ARKit** 블렌드쉐이프가 있는 모델을 사용한다면, 블렌드쉐이프 이름이 아래의 ARKit 명명 규칙을 따르는지 확인하세요.
+예를 들어, 눈 깜박임 블렌드쉐이프의 이름은 "eyeBlinkLeft"와 "eyeBlinkRight"여야 해요.
+
+- **ARKit 블렌드쉐이프가 없는 VRM 모델**을 사용한다면, 블렌드쉐이프 이름이 아래의 VRM 0.X 명명 규칙을 따르는지 확인하세요.
+예를 들어, 눈 깜박임 블렌드쉐이프의 이름은 "Blink_L"과 "Blink_R"이어야 해요.
+
+:::
+
 모델의 블렌드쉐이프 목록은 전적으로 모델러(와 모델링 도구)에 달려 있어요. 아래는 일반적인 블렌드쉐이프 목록 몇 가지예요(참고용으로만 제공되며, 모델에 따라 블렌드쉐이프가 더 많거나 적을 수 있어요):
+
+<details>
+
+<summary>ARKit-compatible (Perfect Sync) 모델</summary>
+
+* eyeBlinkLeft
+* eyeLookDownLeft
+* eyeLookInLeft
+* eyeLookOutLeft
+* eyeLookUpLeft
+* eyeSquintLeft
+* eyeWideLeft
+* eyeBlinkRight
+* eyeLookDownRight
+* eyeLookInRight
+* eyeLookOutRight
+* eyeLookUpRight
+* eyeSquintRight
+* eyeWideRight
+* jawForward
+* jawLeft
+* jawRight
+* jawOpen
+* mouthClose
+* mouthFunnel
+* mouthPucker
+* mouthLeft
+* mouthRight
+* mouthSmileLeft
+* mouthSmileRight
+* mouthFrownLeft
+* mouthFrownRight
+* mouthDimpleLeft
+* mouthDimpleRight
+* mouthStretchLeft
+* mouthStretchRight
+* mouthRollLower
+* mouthRollUpper
+* mouthShrugLower
+* mouthShrugUpper
+* mouthPressLeft
+* mouthPressRight
+* mouthLowerDownLeft
+* mouthLowerDownRight
+* mouthUpperUpLeft
+* mouthUpperUpRight
+* browDownLeft
+* browDownRight
+* browInnerUp
+* browOuterUpLeft
+* browOuterUpRight
+* cheekPuff
+* cheekSquintLeft
+* cheekSquintRight
+* noseSneerLeft
+* noseSneerRight
+* tongueOut
+
+</details>
+
+<details>
+
+<summary>VRM 0.x 모델</summary>
+
+- A
+- I
+- U
+- E
+- O
+- Blink_L
+- Blink_R
+
+</details>
 
 <details>
 
@@ -153,65 +242,6 @@ translate_from_version: 2024-12-11
 
 </details>
 
-<details>
-
-<summary>ARKit-compatible (Perfect Sync) 모델</summary>
-
-* eyeBlinkLeft
-* eyeLookDownLeft
-* eyeLookInLeft
-* eyeLookOutLeft
-* eyeLookUpLeft
-* eyeSquintLeft
-* eyeWideLeft
-* eyeBlinkRight
-* eyeLookDownRight
-* eyeLookInRight
-* eyeLookOutRight
-* eyeLookUpRight
-* eyeSquintRight
-* eyeWideRight
-* jawForward
-* jawLeft
-* jawRight
-* jawOpen
-* mouthClose
-* mouthFunnel
-* mouthPucker
-* mouthLeft
-* mouthRight
-* mouthSmileLeft
-* mouthSmileRight
-* mouthFrownLeft
-* mouthFrownRight
-* mouthDimpleLeft
-* mouthDimpleRight
-* mouthStretchLeft
-* mouthStretchRight
-* mouthRollLower
-* mouthRollUpper
-* mouthShrugLower
-* mouthShrugUpper
-* mouthPressLeft
-* mouthPressRight
-* mouthLowerDownLeft
-* mouthLowerDownRight
-* mouthUpperUpLeft
-* mouthUpperUpRight
-* browDownLeft
-* browDownRight
-* browInnerUp
-* browOuterUpLeft
-* browOuterUpRight
-* cheekPuff
-* cheekSquintLeft
-* cheekSquintRight
-* noseSneerLeft
-* noseSneerRight
-* tongueOut
-
-</details>
-
 :::caution
 블렌드쉐이프를 "표정"이라고 부르는 것을 들어본 적이 있을 거예요. 하지만 Warudo(또는 VTubing 앱인 [VSeeFace](https://vseeface.icu))에서는 하나의 표정이 여러 블렌드쉐이프 값으로 구성돼요. 예를 들어, 아래에 보여진 "울기" 표정은 다섯 개의 블렌드쉐이프 값의 특정 조합이예요:
 
@@ -253,6 +283,7 @@ Warudo에서는 캐릭터 에셋의 **Body IK**와 **Look At IK** 옵션을 조�
   ],
   translators: [
     {name: 'Willycho', github: 'Willycho'},
+    {name: 'Onev', github: 'OneVth'},
   ],
 }} />
 
